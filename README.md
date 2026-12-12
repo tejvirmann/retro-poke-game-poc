@@ -21,6 +21,19 @@ Five voxel heroes, floating islands, a pink sunset, and a 1280×720 native canva
 
 ---
 
+## 🏁 New: Bean Race (default mode, v5)
+
+Sprint a floating sky obstacle course against five NPC beans. Dodge **spinning bars**, **wobble tiles** that drop
+after you step on them, and **bonk-bots** that patrol and shove you. Top 3 of 6 qualify. Fall off and you respawn
+at your last checkpoint. It is single-player for now; the race rules live in `v5/race.py` (no rendering), so remote
+players can plug in later as just another input source.
+
+```bash
+python v5/main.py     # title: Up/Down picks Bean Race or Explore, Left/Right picks your character
+```
+
+---
+
 ## ✨ What is this?
 
 A for-fun proof of concept: a retro 3D platformer built on Pyxel. Pyxel has no 3D mesh renderer, so `engine.py`
@@ -100,7 +113,7 @@ Single front-view sprites are in [`assets/sprites/`](assets/sprites/) (`deer.png
 git clone <this repo> && cd retro-poke-game-poc
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-python v4/main.py
+python v5/main.py
 ```
 
 > 💡 **For the 4K feel:** press `Alt`+`Enter` (`⌥`+`Enter` on macOS) for fullscreen. On a 3840×2160 display the
@@ -111,6 +124,7 @@ python v4/main.py
 | Key | Action |
 |:--|:--|
 | `←` `→` | Turn (title screen: choose hero) |
+| `↑` `↓` on title | Pick mode: Bean Race or Explore |
 | `↑` / `↓` | Walk forward / back |
 | `Shift` | Run |
 | `Space` | Jump (press twice for a double jump) |
@@ -118,7 +132,8 @@ python v4/main.py
 | `S` | Toggle shading |
 | `0` | Toggle outlines |
 | `M` | Mute music |
-| `R` | Restart |
+| `R` | Restart (race: race again) |
+| `T` | Race: back to title |
 | `Q` | Quit |
 
 Goal: collect coins, touch the green checkpoint if you like, and reach the pink flag on the last island.
@@ -151,7 +166,11 @@ flowchart LR
 ### Repo map
 
 ```
-v4/                 the current game (1280×720)
+v5/                 the current game (1280×720): Bean Race + Explore
+  race.py           race rules, course data, obstacles, NPC racers (no rendering)
+  racemode.py       race camera, HUD, results screen
+  course.py         course visuals
+v4/                 previous version (Explore only)
   main.py           entry point
   engine.py         numpy 3D: boxes, camera, depth-sorted renderer, palette
   characters.py     the five heroes + animation rig
@@ -182,6 +201,7 @@ python tools/bot_sim.py       # headless check that the bot can still finish the
 | **v1** | First prototype: a box-built penguin on a handful of islands, a voxel antelope viewer |
 | **v2** | Pink sunset, trees, cabin, bridge, waterfall, particles, sound, title and win screens, numpy renderer |
 | **v3** | 384×288 native canvas, finer terrain tiles, cleaner HUD |
+| **v5** | **Bean Race** default mode (NPC racers, spinners, wobble tiles, bonk-bots), new bean hero, smooth 4-colour sky |
 | **v4** | 1280×720 native (4K-ready), five characters, sprite sheets, character select, back-of-head fix |
 
 ## 🗺️ Ideas
