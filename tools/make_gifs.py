@@ -1,5 +1,5 @@
 """Record README GIFs: bot gameplay, character lineup turntable, per-character walk cycles.
-Usage: python tools/make_gifs.py [gameplay|lineup|walks|all]"""
+Usage: python tools/make_gifs.py [gameplay|race|lineup|walks|all]"""
 import math
 import os
 import sys
@@ -65,6 +65,21 @@ def gameplay():
     save_gif(frames, "gameplay.gif", 15, last_hold=1500)
 
 
+def race():
+    """Bean Race: an autoplayed run (countdown, spinners, wobble tiles, bonk-bots)."""
+    os.environ["AUTOPLAY"], os.environ["SEED"] = "1", "3"
+    from game import Game
+    g = Game()
+    g.start_race()
+    frames = []
+    for f in range(60 + 4 * 170):
+        g.update()
+        if f >= 60 and f % 4 == 0:
+            g.draw()
+            frames.append(down(grab(W0, H0), 480))
+    save_gif(frames, "race.gif", 8, last_hold=800)
+
+
 def lineup():
     chars = make_all()
     from sky import Sky
@@ -119,6 +134,8 @@ def walks():
 
 if what in ("gameplay", "all"):
     gameplay()
+if what in ("race", "all"):
+    race()
 if what in ("lineup", "all"):
     lineup()
 if what in ("walks", "all"):

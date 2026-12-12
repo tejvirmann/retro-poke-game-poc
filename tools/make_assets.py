@@ -79,9 +79,9 @@ def banner():
         parts.append(ch.pose((x, 0.0, 0.2), math.pi * 1.0 + 0.1 * math.sin(x), "idle", 12 + int(x * 7)))
     cam2.look_at((0, 1.3, 0), 9.2)
     render(cam2, FaceSet.concat(parts), None, None)
-    from game import ctext
+    from ui import ctext
     ctext(36, "PINK SUNSET ISLES", BLOS_W, 12, ACCENT)
-    ctext(150, "five voxel heroes - a tiny 3D engine in pure Pyxel", CREAM, 4, BLACK)
+    ctext(150, "six voxel heroes - a tiny 3D engine in pure Pyxel", CREAM, 4, BLACK)
     grab(W0, H0).convert("RGB").save(os.path.join(ASSETS, "banner.png"))
 
 

@@ -1,32 +1,40 @@
 <div align="center">
 
-<img src="assets/banner.png" alt="Pink Sunset Isles: five voxel heroes on a floating island at sunset" width="100%">
+<img src="assets/banner.png" alt="Pink Sunset Isles: six voxel heroes on a floating island at sunset" width="100%">
 
 # 🌅 Pink Sunset Isles
 
 **A tiny 3D platformer for [Pyxel](https://github.com/kitao/pyxel), with a software 3D engine written from scratch.**
-Five voxel heroes, floating islands, a pink sunset, and a 1280×720 native canvas that scales to a crisp 4K.
+A bean race against NPC racers, six voxel heroes, floating islands, a pink sunset, and a 1280×720 native canvas that scales to a crisp 4K.
 
 ![python](https://img.shields.io/badge/python-3.10%2B-ffd34a?style=for-the-badge&logo=python&logoColor=2a1d55&labelColor=2a1d55)
 ![pyxel](https://img.shields.io/badge/engine-pyxel%203-ff3c78?style=for-the-badge&labelColor=2a1d55)
 ![render](https://img.shields.io/badge/render-1280×720%20→%204K-7fe0b8?style=for-the-badge&labelColor=2a1d55)
-![characters](https://img.shields.io/badge/heroes-5-f0902c?style=for-the-badge&labelColor=2a1d55)
+![characters](https://img.shields.io/badge/heroes-6-f0902c?style=for-the-badge&labelColor=2a1d55)
 ![made for fun](https://img.shields.io/badge/made%20for-fun-d63c82?style=for-the-badge&labelColor=2a1d55)
 
-<img src="assets/gifs/gameplay.gif" alt="A bot playing the whole level in 14 seconds" width="85%">
+<img src="assets/gifs/race.gif" alt="Bean Race: the countdown, spinner bars, wobble tiles and bonk-bots" width="70%">
 
-<sub>The whole level, start to flag in 14 seconds (played by the waypoint bot in <code>tools/bot.py</code>).</sub>
+<sub>Bean Race, the default mode: countdown, spinner bars, wobble tiles and bonk-bots (an autoplayed run).</sub>
 
 </div>
 
 ---
 
-## 🏁 New: Bean Race (default mode, v5)
+## 🏁 Bean Race (the default mode)
 
-Sprint a floating sky obstacle course against five NPC beans. Dodge **spinning bars**, **wobble tiles** that drop
-after you step on them, and **bonk-bots** that patrol and shove you. Top 3 of 6 qualify. Fall off and you respawn
-at your last checkpoint. It is single-player for now; the race rules live in `v5/race.py` (no rendering), so remote
-players can plug in later as just another input source.
+Sprint a floating sky obstacle course against five NPC beans. **Top 3 of 6 qualify.**
+
+| Obstacle | What it does |
+|:--|:--|
+| 🌀 **Spinner bars** | Sweep the bridge and the gear garden. Jump them or get flung |
+| 🟪 **Wobble tiles** | Shake, then drop a moment after anyone steps on them; they grow back |
+| 🤖 **Bonk-bots** | NPC robots that patrol the lane and shove you off the edge |
+| 🪜 **Sky steps and stairs** | Stepping stones, then a stair climb to the golden crown |
+
+Fall off and you respawn at your last checkpoint. The NPC beans fall, get bonked and bump each other too.
+It is single-player for now; the race rules live in `v5/race.py` (no rendering at all), so remote players can
+plug in later as just another input source.
 
 ```bash
 python v5/main.py     # title: Up/Down picks Bean Race or Explore, Left/Right picks your character
@@ -40,9 +48,9 @@ A for-fun proof of concept: a retro 3D platformer built on Pyxel. Pyxel has no 3
 is a small one: boxes become quads, quads get depth-sorted and drawn with `pyxel.tri`, and numpy does the heavy
 lifting so the whole scene draws in about 10 ms.
 
-- 🌇 **Pink sunset world**: striped sun, cloud sea, stars, distant islands, birds, drifting cherry petals
+- 🏁 **Bean Race** (default): obstacle course, NPC racers, spinners, wobble tiles, bonk-bots, checkpoints, results screen\n- 🌇 **Pink sunset world**: a smooth 4-colour dithered sky gradient, striped sun, cloud sea, stars, distant islands, birds, petals
 - 🏝️ **Floating islands** with speckled dirt, grass, blossom trees, a cabin, fences, a plank bridge, lanterns and a waterfall
-- 🦌🦊🐰🐧🤖 **Five rigged voxel heroes** that share one animation rig (idle, walk, run, jump, eat)
+- 🫘🦌🦊🐰🐧🤖 **Six rigged voxel heroes** that share one animation rig (idle, walk, run, jump, eat)
 - 🪙 21 spinning coins, double jump, coyote time, checkpoint flag, waving goal flag, dust and sparkle particles
 - 🎵 Little chiptune sound effects and a looping background track
 - 🖥️ **1280×720 native canvas**. On a 4K display it scales exactly 3×, so the pixels stay sharp
@@ -51,16 +59,17 @@ lifting so the whole scene draws in about 10 ms.
 
 ## 🎮 Meet the heroes
 
-Pick one on the title screen with `←` `→`. All five use the same skeleton, so every animation works on every hero.
+Pick one on the title screen with `←` `→`. All six use the same skeleton, so every animation works on every hero.\nThe NPC racers in Bean Race are recolours of the bean (Mochi, Waffle, Mint, Nugget, Plum).
 
 <div align="center">
 
-<img src="assets/sprites/lineup.png" alt="Lineup of the five heroes" width="90%">
+<img src="assets/sprites/lineup.png" alt="Lineup of the six heroes" width="90%">
 
 </div>
 
 | | Hero | Vibe | Walk cycle |
 |:-:|:--|:--|:-:|
+| 🫘 | **Pip** (bean) | Hot pink jellybean racer. Big eyes on the front only, stubby arms, chunky shoes | <img src="assets/gifs/pip_walk.gif" width="140"> |
 | 🦌 | **Deer** | Gentle forest runner. Tall horns, big ears | <img src="assets/gifs/deer_walk.gif" width="140"> |
 | 🦊 | **Fox** | Quick and clever. Bushy tail with a white tip | <img src="assets/gifs/fox_walk.gif" width="140"> |
 | 🐰 | **Bunny** | Bouncy and bright. Long ears, blush cheeks | <img src="assets/gifs/bunny_walk.gif" width="140"> |
@@ -69,7 +78,7 @@ Pick one on the title screen with `←` `→`. All five use the same skeleton, s
 
 <div align="center">
 
-<img src="assets/gifs/lineup.gif" alt="All five heroes walking on a floating island while the camera orbits" width="80%">
+<img src="assets/gifs/lineup.gif" alt="All six heroes walking on a floating island while the camera orbits" width="80%">
 
 </div>
 
@@ -77,6 +86,11 @@ Pick one on the title screen with `←` `→`. All five use the same skeleton, s
 
 Each hero has a transparent-background sprite sheet: front, side, back, a 6-frame walk cycle and a jump pose.
 They are rendered straight out of the engine by `tools/make_assets.py`.
+
+<details>
+<summary><b>🫘 Pip (bean)</b></summary>
+<img src="assets/sprites/pip_sheet.png" alt="Pip sprite sheet">
+</details>
 
 <details>
 <summary><b>🦌 Deer</b></summary>
@@ -103,7 +117,7 @@ They are rendered straight out of the engine by `tools/make_assets.py`.
 <img src="assets/sprites/robot_sheet.png" alt="Robot sprite sheet">
 </details>
 
-Single front-view sprites are in [`assets/sprites/`](assets/sprites/) (`deer.png`, `fox.png`, `bunny.png`, `penguin.png`, `robot.png`).
+Single front-view sprites are in [`assets/sprites/`](assets/sprites/) (`pip.png`, `deer.png`, `fox.png`, `bunny.png`, `penguin.png`, `robot.png`).
 
 ---
 
@@ -136,7 +150,7 @@ python v5/main.py
 | `T` | Race: back to title |
 | `Q` | Quit |
 
-Goal: collect coins, touch the green checkpoint if you like, and reach the pink flag on the last island.
+**Bean Race:** be one of the first three to reach the golden crown. **Explore mode:** collect coins and reach the pink flag on the last island.
 
 ---
 
@@ -156,7 +170,7 @@ flowchart LR
 - **numpy does the projection.** All faces live in big arrays. Back-face culling, projection, near/frustum rejection
   and depth sorting are vectorised. Only visible quads go through a Python loop into `pyxel.tri`.
 - **Sprites in the world** (coins, grass blades, flowers, petals, shadows) are depth-sorted together with the faces.
-- **The sky is 2D.** It is a banded, dithered gradient, a striped sun, silhouettes and a cloud sea, all positioned
+- **The sky is 2D.** It is a smooth gradient (four colours blended with dithering), a striped sun, silhouettes and a cloud sea, all positioned
   from the camera yaw and pitch so they parallax as you turn.
 - **A shared rig.** `characters.py` defines each hero as rigid groups (body, head, ears, tail, four limbs) with
   pivots. One `pose()` function animates any of them.
@@ -167,17 +181,18 @@ flowchart LR
 
 ```
 v5/                 the current game (1280×720): Bean Race + Explore
+  main.py           entry point
   race.py           race rules, course data, obstacles, NPC racers (no rendering)
   racemode.py       race camera, HUD, results screen
   course.py         course visuals
-v4/                 previous version (Explore only)
-  main.py           entry point
   engine.py         numpy 3D: boxes, camera, depth-sorted renderer, palette
-  characters.py     the five heroes + animation rig
-  world.py          islands, trees, cabin, bridge, waterfall, coins
+  characters.py     the six heroes + animation rig
+  world.py          Explore-mode islands, trees, cabin, bridge, waterfall, coins
   sky.py            pink sunset backdrop
   fx.py             particles
-  game.py           game loop, physics, HUD, sound
+  ui.py             pixel text helpers
+  game.py           title screen, Explore mode, sound
+v4/                 previous version (Explore only)
 tools/              asset generators (sprites, banner, GIFs) and the playtest bot
 assets/             generated sprites, banner and GIFs used by this README
 v2/ v3/             earlier versions, kept for history (v1 is the loose files in the repo root)

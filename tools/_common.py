@@ -1,9 +1,11 @@
-"""Shared helpers for the asset tools (run from anywhere; they add v4/ to sys.path)."""
+"""Shared helpers for the asset tools (run from anywhere; they add v5/ to sys.path)."""
 import os
 import sys
 
+os.environ.setdefault("MUTE", "1")   # tools never play sound
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "v4"))
+sys.path.insert(0, os.path.join(ROOT, "v5"))
 import pyxel  # noqa: E402
 from PIL import Image  # noqa: E402
 import engine  # noqa: E402
